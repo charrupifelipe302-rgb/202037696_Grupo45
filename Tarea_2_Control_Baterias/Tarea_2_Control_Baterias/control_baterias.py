@@ -1,3 +1,4 @@
+# Control de voltaje del banco de baterias
 voltios = 22.0
 chequeo_baterias = True
 
