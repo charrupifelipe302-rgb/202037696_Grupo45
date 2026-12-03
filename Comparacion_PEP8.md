@@ -168,3 +168,74 @@ while consultas < MAX_CONSULTAS:
 ### 2.4 Conclusión
 
 La organización del código siguiendo las recomendaciones PEP 8 facilita su lectura, comprensión y mantenimiento. Además, la corrección de la estructura del diccionario permite representar adecuadamente los registros del medidor ultrasónico TUF-2000M.
+
+TAREA 4
+
+## 4. Escenario 3: Monitoreo de Histeresis en Presion Hidraulica
+
+### 4.1 Código original (antes de PEP 8)
+
+El siguiente código corresponde a la versión original del escenario de monitoreo de histéresis en presión hidráulica.
+
+```python
+# Escenario 3: Monitoreo de Histeresis en Presion Hidraulica
+
+historico_presion_bar = [1.2, 3.4, 5.6, 2.1, 4.5] * 3000
+
+def verificar_cambios_histeresis(lectura_actual):
+    global historico_presion_bar
+
+    copia_memoria = historico_presion_bar.copy()
+    copia_memoria.append(lectura_actual)
+
+    if lectura_actual > 5.0:
+        print("Presion alta")
+        historico_presion_bar = copia_memoria
+    else:
+        print("Presion estable")
+        historico_presion_bar = copia_memoria
+```
+
+### 4.2 Código corregido y optimizado (después de PEP 8)
+
+El siguiente código presenta la versión optimizada, eliminando la copia innecesaria de la lista y aplicando una estructura organizada según PEP 8.
+
+```python
+# Escenario 3: Monitoreo de Histeresis en Presion Hidraulica
+
+historico_presion_bar = [1.2, 3.4, 5.6, 2.1, 4.5] * 3000
+
+
+def verificar_cambios_histeresis(lectura_actual):
+    """Verifica los cambios de presion hidraulica."""
+
+    historico_presion_bar.append(lectura_actual)
+
+    if lectura_actual > 5.0:
+        print("Presion alta")
+    else:
+        print("Presion estable")
+```
+
+### 4.3 Comparación de los cambios
+
+| Código original | Código corregido y optimizado |
+|---|---|
+| Copia toda la lista mediante `.copy()` | Agrega directamente mediante `.append()` |
+| Utiliza una variable auxiliar `copia_memoria` | Elimina la copia auxiliar |
+| Reasigna la lista completa | Modifica directamente el historial |
+| No contiene descripción de la función | Incluye un docstring descriptivo |
+| Realiza operaciones adicionales de memoria | Reduce operaciones innecesarias |
+| Organización básica | Indentación y separación según PEP 8 |
+
+### 4.4 Resultados de rendimiento
+
+| Medición | Resultado |
+|---|---:|
+| Código original | 0.024615 ms |
+| Código optimizado | 0.000260 ms |
+| Reducción del tiempo | 98.94 % |
+
+### 4.5 Conclusión
+
+La optimización del algoritmo de monitoreo de histéresis permitió mejorar el rendimiento mediante la eliminación de copias innecesarias de la lista de presiones. La utilización directa del método append() redujo el tiempo de procesamiento y el uso de memoria. Asimismo, la aplicación de las recomendaciones PEP 8 mejoró la organización, legibilidad y mantenimiento del código, facilitando su utilización en aplicaciones de automatización industrial.
