@@ -1,35 +1,35 @@
-# Comparación de código antes y después de PEP 8
+## 3. Escenario 5: Control de voltaje del banco de baterías
 
-## 1. Escenario 5: Control de voltaje del banco de baterías
+### 3.1 Código original (antes de PEP 8)
 
-### Código original
+El siguiente código corresponde a la versión original del escenario de control de voltaje del banco de baterías.
 
 ```python
-voltios=22.0
-chequeo_baterias= True
-while chequeo_baterias:
+# ESCENARIO 5: Copie exactamente este bloque para auditar
 
- if voltios > 30:
-        print("PELIGRO: Sobretensión extrema. Apertura física del circuito.")
+while chequeo_baterias:
+    if voltios > 30:
+        print("PELIGRO: Sobretensión extrema. Fusible abierto.")
         chequeo_baterias = False
 
- elif voltios < 21:
-        print("Protección: Corte de carga no prioritaria.")
-        corte_baja = True
+    elif voltios < 21:
+        print("Protección: Desconexión de carga por descarga")
         voltios += 1.0
 
- elif voltios >= 21 and voltios <= 26.0:
-        print("Protección: Sistema operativo en flotación segura.")
-        corte_baja = False
-        banco_saturado = False
+    elif voltios >= 21 and voltios <= 27.5:
+        print("Protección: Sistema operativo en flotación")
         voltios += 0.2
-else:
-        print("Protección: Disipador térmico activado.")
-        banco_saturado = True
+
+    else:
+        print("Protección: Disipador térmico activado")
         voltios -= 1.5
+```
 
-# CÓDIGO CORREGIDO (DESPUÉS DE PEP 8)
+### 3.2 Código corregido y organizado según PEP 8
 
+Esta versión corresponde al código que se ha organizado en el repositorio, conservando sus condiciones y variables actuales.
+
+```python
 # Escenario 5: Control de voltaje del banco de baterías
 
 voltios = 22.0
@@ -57,23 +57,22 @@ while chequeo_baterias:
         print("Protección: Disipador térmico activado.")
         banco_saturado = True
         voltios -= 1.5
-
-## 2. Escenario 3: Medidor de flujo ultrasónico TUF-2000M
-
-### 2.1 Código original (antes de PEP 8)
-
-El siguiente código corresponde a la versión original, que presenta errores en la estructura del diccionario Modbus.
-
-```python
-# ESCENARIO 3: Copie exactamente este bloque para auditar
-
-modbus_tuf = {
-    "0x01": {"unit": "m3/h", "multiplier": 0.1, "modbus_type": "Holding"},
-    "0x01": {"unit": "L/min"},  # DESTRUYE EL REGISTRO ANTERIOR POR DUPLICIDAD
-    "0x03": {"unit": "m/s" "multiplier": 0.01, "modbus_type": "Input",  # LLAVE SIN CERRAR Y FALTA COMA
-    "0x09": ["unit", "m3", "multiplier", 1.0, "modbus_type", "Holding"]  # REEMPLAZADO POR LISTA PLANAR
-}
 ```
+
+### 3.3 Comparación de los cambios
+
+| Código original | Código organizado |
+|---|---|
+| Espacios inconsistentes | Espacios adecuados alrededor de operadores |
+| Condición extensa: `voltios >= 21 and voltios <= 27.5` | Condición simplificada: `21 <= voltios <= 26.0` |
+| No inicializa todas las variables en el fragmento | Se inicializan las variables utilizadas |
+| Mensajes de salida menos descriptivos | Mensajes organizados y uniformes |
+| Estructura básica de condicionales | Indentación uniforme de cuatro espacios |
+| No se muestran estados de corte y saturación | Se incluyen `corte_baja` y `banco_saturado` |
+
+### 3.4 Conclusión
+
+La organización del código siguiendo las recomendaciones PEP 8 permite mejorar la legibilidad, estructura y mantenimiento del programa de control de voltaje del banco de baterías. Se organizaron las variables, las condiciones y la indentación para facilitar su comprensión. También se identificaron diferencias entre la versión original y la versión actual, especialmente en el límite de voltaje de flotación y en las variables de control utilizadas.
 
 ### 2.2 Código corregido y organizado según PEP 8
 
