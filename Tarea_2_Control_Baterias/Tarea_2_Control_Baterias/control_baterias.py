@@ -1,11 +1,13 @@
-# Control de voltaje del banco de baterias
+# Escenario 5: Control de voltaje del banco de baterias
+
 voltios = 22.0
 chequeo_baterias = True
+corte_baja = False
+banco_saturado = False
 
 while chequeo_baterias:
-
     if voltios > 30:
-        print("PELIGRO: Sobretension extrema. Apertura fisica del circuito.")
+        print("PELIGRO: Sobretension extrema.")
         chequeo_baterias = False
 
     elif voltios < 21:
@@ -14,7 +16,7 @@ while chequeo_baterias:
         voltios += 1.0
 
     elif 21 <= voltios <= 26:
-        print("Proteccion: Sistema operativo en flotacion segura.")
+        print("Sistema operativo en flotacion segura.")
         corte_baja = False
         banco_saturado = False
         voltios += 0.2
