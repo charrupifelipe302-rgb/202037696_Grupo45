@@ -16,7 +16,7 @@ Integrantes
 
 Daniel Felipe Charrupi Velasco - Líder de integración.
 
-Integrante 2.
+Juan Sebastián Collazos Caicedo
 
 Integrante 3.
 
