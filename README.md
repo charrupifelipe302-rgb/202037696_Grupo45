@@ -16,7 +16,7 @@ Integrantes
 
 Daniel Felipe Charrupi Velasco - Líder de integración.
 
-Integrante 2.
+Jonathan Martinez diaz - revisor de calidad 
 
 Integrante 3.
 
