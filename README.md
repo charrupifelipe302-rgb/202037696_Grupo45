@@ -18,7 +18,7 @@ Daniel Felipe Charrupi Velasco - Líder de integración.
 
 Jonathan Martinez diaz - revisor de calidad 
 
-Integrante 3.
+Juan Sebastian Collazos - Redactor tecnico
 
 Integrante 4.
 
