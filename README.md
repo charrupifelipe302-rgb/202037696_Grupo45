@@ -1,45 +1,77 @@
-Proyecto Tarea 5 - Lenguajes Interpretados
+# Proyecto Tarea 5 - Lenguajes Interpretados
 
-Universidad Nacional Abierta y a Distancia (UNAD)
+**Universidad Nacional Abierta y a Distancia (UNAD)**
 
-Código: 202037696
+**Código:** 202037696  
+**Grupo:** 45
 
-Grupo: 45
-
-Descripción del proyecto
+## 1. Descripción del proyecto
 
 Este repositorio reúne los desarrollos de programación realizados durante el curso Lenguajes Interpretados, utilizando Python y GitHub.
 
 El proyecto comprende la integración de módulos de software, organización de diccionarios de datos, optimización de algoritmos y normalización del código bajo el estándar PEP 8.
 
-Integrantes
+Como resultado de la integración, se desarrolló un sistema principal que permite ejecutar diferentes módulos mediante un menú de opciones.
 
-Daniel Felipe Charrupi Velasco - Líder de integración.
+## 2. Integrantes
 
-Jonathan Martinez diaz - revisor de calidad 
+- Daniel Felipe Charrupi Velasco.
+- Jonathan Martinez Diaz.
+- Juan Sebastian Collazos.
 
-Juan Sebastian Collazos - Redactor tecnico
+## 3. Módulos del sistema integrado
 
-Integrante 4.
+El programa principal `main.py` permite ejecutar los siguientes módulos:
 
-Organización
+1. **Control del caudalímetro FMG71B:** simula el monitoreo y control del caudal, incluyendo ajustes ante variaciones del flujo.
+2. **Consulta de registros BME680:** permite consultar registros del sensor mediante direcciones o nombres.
+3. **Sistema de bombeo hidroeléctrico:** simula el monitoreo del nivel del tanque y las acciones de control de la bomba.
+4. **Controlador solar fotovoltaico:** organiza y consulta información de los componentes del sistema solar.
+5. **Diagnóstico de histéresis hidráulica:** registra lecturas de presión y presenta resultados de rendimiento computacional.
 
-Tarea 2: Simulación de lógica de control.
+## 4. Organización del repositorio
 
-Tarea 3: Mapeo de Datasheet a diccionarios.
+- `main.py`: programa principal y menú de integración.
+- `Tarea_2_Control_Baterias/`: módulos correspondientes a los desarrollos de control.
+- `Tarea_3_Medidor_TUF2000M/`: módulos de consulta y manejo de registros.
+- `Tarea_2_sistema_bombeo_hidroelectrico.py`: simulación del sistema de bombeo.
+- `controlador_carga_fotovoltaica.py`: controlador solar fotovoltaico.
+- `histeresis_presion_hidraulica.py`: diagnóstico de histéresis hidráulica.
+- `Comparacion_PEP8.md`: documentación de comparación de estilo de código.
+- `.gitignore`: exclusión de archivos temporales y compilados.
 
-Tarea 4: Optimización y prácticas simuladas.
+## 5. Herramientas utilizadas
 
-Artículo técnico: Sustentación del proyecto.
+- Python 3.
+- Git.
+- GitHub.
+- Google Colab.
+- Pycodestyle.
 
-Herramientas
+## 6. Instrucciones de ejecución
 
-Python
+Para ejecutar el sistema integrado:
 
-Git
+1. Descargar o clonar el repositorio.
+2. Abrir una terminal en la carpeta principal del proyecto.
+3. Ejecutar el siguiente comando:
 
-GitHub
+```bash
+python main.py
+```
 
-Google Colab
+4. Seleccionar la opción correspondiente al módulo que se desea ejecutar.
+5. Para finalizar, seleccionar la opción de salida.
 
-UNAD - 2026
+## 7. Verificación y calidad del código
+
+Se realizaron pruebas de ejecución de los cinco módulos desde el programa principal.
+
+También se verificó la sintaxis mediante `compileall` y se realizó una auditoría de estilo con `pycodestyle`, obteniendo cero observaciones en la revisión global.
+
+## 8. Organización académica
+
+- **Tarea 2:** simulación de lógica de control.
+- **Tarea 3:** mapeo de datasheet a diccionarios.
+- **Tarea 4:** optimización y prácticas simuladas.
+- **Tarea 5:** integración y sustentación del proyecto.
