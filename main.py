@@ -1,28 +1,47 @@
-"""Programa principal que integra los módulos de Tarea 2 y Tarea 3."""
+
 
 from Tarea_2_Control_Baterias.control_caudal import ejecutar_control_caudal
 from Tarea_3_Medidor_TUF2000M.sensor_bme680 import ejecutar_consulta_bme680
+from Tarea_2_sistema_bombeo_hidroelectrico import (
+    ejecutar_bombeo_hidroelectrico,
+)
+from controlador_carga_fotovoltaica import (
+    ejecutar_control_fotovoltaico,
+)
+from histeresis_presion_hidraulica import (
+    ejecutar_histeresis_hidraulica,
+)
 
 
 def mostrar_menu():
-    """Muestra las opciones disponibles del sistema integrado."""
-    while True:
-        print("\n========== SISTEMA INTEGRADO ==========")
-        print("1. Control del caudalímetro FMG71B (Tarea 2)")
-        print("2. Consulta de registros BME680 (Tarea 3)")
-        print("3. Salir")
+    """Muestra las opciones del sistema integrado del Grupo 45."""
 
-        opcion = input("Seleccione una opción: ").strip()
+    while True:
+        print("\n========== SISTEMA INTEGRADO GRUPO 45 ==========")
+        print("1. Control del caudalimetro FMG71B")
+        print("2. Consulta de registros BME680")
+        print("3. Sistema de bombeo hidroelectrico")
+        print("4. Controlador solar fotovoltaico")
+        print("5. Diagnostico de histeresis hidraulica")
+        print("6. Salir")
+
+        opcion = input("\nSeleccione una opcion: ").strip()
 
         if opcion == "1":
             ejecutar_control_caudal()
         elif opcion == "2":
             ejecutar_consulta_bme680()
         elif opcion == "3":
+            ejecutar_bombeo_hidroelectrico()
+        elif opcion == "4":
+            ejecutar_control_fotovoltaico()
+        elif opcion == "5":
+            ejecutar_histeresis_hidraulica()
+        elif opcion == "6":
             print("Cerrando el sistema integrado.")
             break
         else:
-            print("Opción no válida. Intente nuevamente.")
+            print("Opcion no valida. Intente nuevamente.")
 
 
 if __name__ == "__main__":
