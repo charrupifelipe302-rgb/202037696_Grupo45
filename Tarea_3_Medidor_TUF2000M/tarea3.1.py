@@ -1,4 +1,5 @@
 
+
 # Consulta segura de registros del sensor BME680
 # Protocolo de comunicación: I2C
 
@@ -17,7 +18,10 @@ registros_bme680 = {
     },
     "0x74": {
         "nombre": "CTRL_MEAS",
-        "funcion": "Configura el sobremuestreo de temperatura y presion y el modo de operacion."
+        "funcion": (
+            "Configura el sobremuestreo de temperatura y presion "
+            "y el modo de operacion."
+        )
     },
     "0x75": {
         "nombre": "CONFIG",
@@ -63,7 +67,12 @@ for intento in range(1, MAX_INTENTOS + 1):
     consulta = input(
         f"Intento {intento}/{MAX_INTENTOS} - Consulta: "
     ).strip()
-    consulta = consulta.upper() if not consulta.lower().startswith("0x") else "0x" + consulta[2:].upper()
+
+    consulta = (
+        consulta.upper()
+        if not consulta.lower().startswith("0x")
+        else "0x" + consulta[2:].upper()
+    )
 
     # Buscar primero por direccion
     direccion = consulta if consulta in registros_bme680 else None
@@ -89,4 +98,3 @@ for intento in range(1, MAX_INTENTOS + 1):
 else:
     print("Se agotaron los tres intentos permitidos.")
     print("Finalizando el programa.")
-
