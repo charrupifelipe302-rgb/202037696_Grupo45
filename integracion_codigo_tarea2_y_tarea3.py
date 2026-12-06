@@ -1,4 +1,5 @@
-# Integración Tarea 2 (Control de nivel) y Tarea 3 (Diccionario Phocos MPPT)
+# Integración Tarea 2 (Control de nivel) y Tarea 3
+# (Diccionario Phocos MPPT)
 
 mppt_phocos = {
     "0x10": {
@@ -25,8 +26,9 @@ def ejecutar_sistema_integrado(
     max_ciclos: int = 10,
 ) -> dict:
     """
-    Integra el diccionario del controlador Phocos MPPT con el bucle de control
-    de nivel, actualizando el estado de LOAD_RELAY (registro '0x15') según la bomba.
+    Integra el diccionario del controlador Phocos MPPT
+    con el bucle de control de nivel, actualizando el
+    estado de LOAD_RELAY (registro '0x15') según la bomba.
     """
     if max_ciclos < 1:
         raise ValueError("max_ciclos debe ser mayor o igual a 1.")
@@ -44,28 +46,48 @@ def ejecutar_sistema_integrado(
     print("======================================================")
 
     for ciclo in range(1, max_ciclos + 1):
-        print(f"[Iteración {ciclo:02d}/{max_ciclos}] Nivel: {nivel}%", end=" | ")
+        print(
+            f"[Iteración {ciclo:02d}/{max_ciclos}] "
+            f"Nivel: {nivel}%",
+            end=" | ",
+        )
 
         if nivel <= 0 or nivel >= 100:
             registros_mppt["0x15"]["system_flag"] = False
             print("ERROR: Falla de lectura del sensor")
-            print(f">> Descarte activado: Condición crítica alcanzada en el ciclo {ciclo}...")
+            print(
+                f">> Descarte activado: Condición crítica "
+                f"alcanzada en el ciclo {ciclo}..."
+            )
             estado_final = "falla_critica"
             break
+
         elif nivel < 15:
             registros_mppt["0x15"]["system_flag"] = True
-            print("Control: Bomba encendida (LOAD_RELAY=True) - Nivel bajo")
+            print(
+                "Control: Bomba encendida "
+                "(LOAD_RELAY=True) - Nivel bajo"
+            )
             nivel += 5
+
         elif 15 <= nivel <= 85:
             print("Control: Operación hidráulica normal")
             nivel += 2
+
         else:
             registros_mppt["0x15"]["system_flag"] = False
-            print("Control: Bomba apagada (LOAD_RELAY=False) - Tanque lleno")
+            print(
+                "Control: Bomba apagada "
+                "(LOAD_RELAY=False) - Tanque lleno"
+            )
             nivel -= 4
+
     else:
         print("======================================================")
-        print(f" Proceso completado: Se ejecutaron las {max_ciclos} iteraciones exitosas.")
+        print(
+            f" Proceso completado: Se ejecutaron las "
+            f"{max_ciclos} iteraciones exitosas."
+        )
         print("======================================================")
 
     return {
@@ -82,7 +104,11 @@ if __name__ == "__main__":
         nivel_inicial=50.0,
         max_ciclos=10,
     )
+
     print("\nResumen del sistema integrado:")
     print(f"- Nivel final: {resultado['nivel_final']}%")
     print(f"- Estado del proceso: {resultado['estado']}")
-    print(f"- Estado final LOAD_RELAY (0x15): {resultado['load_relay_activo']}")
+    print(
+        f"- Estado final LOAD_RELAY (0x15): "
+        f"{resultado['load_relay_activo']}"
+    )

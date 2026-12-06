@@ -1,7 +1,11 @@
 
 
-from Tarea_2_Control_Baterias.control_caudal import ejecutar_control_caudal
-from Tarea_3_Medidor_TUF2000M.sensor_bme680 import ejecutar_consulta_bme680
+from Tarea_2_Control_Baterias.control_caudal import (
+    ejecutar_control_caudal,
+)
+from Tarea_3_Medidor_TUF2000M.sensor_bme680 import (
+    ejecutar_consulta_bme680,
+)
 from Tarea_2_sistema_bombeo_hidroelectrico import (
     ejecutar_bombeo_hidroelectrico,
 )
@@ -10,6 +14,10 @@ from controlador_carga_fotovoltaica import (
 )
 from histeresis_presion_hidraulica import (
     ejecutar_histeresis_hidraulica,
+)
+from integracion_codigo_tarea2_y_tarea3 import (
+    ejecutar_sistema_integrado,
+    mppt_phocos,
 )
 
 
@@ -23,7 +31,8 @@ def mostrar_menu():
         print("3. Sistema de bombeo hidroelectrico")
         print("4. Controlador solar fotovoltaico")
         print("5. Diagnostico de histeresis hidraulica")
-        print("6. Salir")
+        print("6. Integracion Phocos MPPT y control de nivel")
+        print("7. Salir")
 
         opcion = input("\nSeleccione una opcion: ").strip()
 
@@ -38,6 +47,8 @@ def mostrar_menu():
         elif opcion == "5":
             ejecutar_histeresis_hidraulica()
         elif opcion == "6":
+            ejecutar_sistema_integrado(mppt_phocos)
+        elif opcion == "7":
             print("Cerrando el sistema integrado.")
             break
         else:
